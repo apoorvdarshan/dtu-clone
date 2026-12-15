@@ -332,27 +332,6 @@ class AdvancedParticleSystem {
     }
   }
 
-  addParticleBurst(x, y, count = 20) {
-    if (!window.pJSDom || !window.pJSDom[0]) return;
-
-    const pJS = window.pJSDom[0].pJS;
-
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count;
-      const speed = Math.random() * 5 + 2;
-
-      pJS.particles.array.push({
-        x: x,
-        y: y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        radius: Math.random() * 3 + 1,
-        opacity: 1,
-        color: "#00d4ff",
-      });
-    }
-  }
-
   destroy() {
     if (window.pJSDom && window.pJSDom[0]) {
       window.pJSDom[0].pJS.fn.vendors.destroypJS();
@@ -475,13 +454,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Initialize floating elements
   window.floatingElements = new FloatingElements();
-
-  // Add particle burst on click
-  document.addEventListener("click", (e) => {
-    if (window.advancedParticles && window.advancedParticles.isActive) {
-      window.advancedParticles.addParticleBurst(e.clientX, e.clientY, 15);
-    }
-  });
 });
 
 // Export configurations and classes

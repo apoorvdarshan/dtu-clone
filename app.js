@@ -775,7 +775,7 @@ function initializeSearch() {
 window.selectSuggestion = function (suggestion) {
   document.getElementById("search-input").value = suggestion;
   document.getElementById("search-suggestions").classList.remove("show");
-  performSearch();
+  document.getElementById("search-btn").click();
 };
 
 /**
