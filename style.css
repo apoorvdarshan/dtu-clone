@@ -2845,6 +2845,11 @@ body::after,
   gap: 0.75rem;
 }
 
+/* Stays hidden until app.js loads a real visitor count */
+.footer-section[hidden] {
+  display: none;
+}
+
 .visit-counter {
   display: flex;
   align-items: center;

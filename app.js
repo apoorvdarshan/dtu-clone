@@ -1259,123 +1259,61 @@ function initializeImportantLinks() {
 
 /**
  * VISIT COUNTER SYSTEM
+ * Public visitor count from visits.apoorvdarshan.com, shown in the footer's
+ * Site Analytics section. Runs only on the deployed site and counts this
+ * browser at most once a day (UTC); if the count can't be loaded, the section
+ * stays hidden.
  */
+const VISITS_URL = "https://visits.apoorvdarshan.com/v1/dtu-clone";
+const VISIT_DAY_KEY = "visit-day";
+
 function initializeVisitCounter() {
-  const visitCountElement = document.getElementById("visit-count");
-  const apiUrl =
-    "https://api.countapi.xyz/hit/dtu-clone.apoorvdarshan.com/visits";
+  loadVisits(showVisits);
+}
 
-  if (!visitCountElement) return;
-
-  // Function to update visit count display with animation
-  function updateVisitCount(count) {
-    const currentCount = parseInt(visitCountElement.textContent) || 0;
-
-    // Animate counter increment
-    const increment = Math.ceil((count - currentCount) / 20);
-    let current = currentCount;
-
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= count) {
-        current = count;
-        clearInterval(timer);
+function loadVisits(onCount) {
+  if (
+    location.protocol !== "https:" ||
+    /^(localhost|127\.|\[::1\])/.test(location.hostname)
+  ) {
+    return;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  let counted;
+  try {
+    counted = localStorage.getItem(VISIT_DAY_KEY) === today;
+  } catch {
+    // Storage blocked: only read the count, so this browser can't inflate it.
+    counted = true;
+  }
+  fetch(VISITS_URL, {
+    method: counted ? "GET" : "POST",
+    headers: { Accept: "application/json" },
+  })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || typeof data.visits !== "number" || !(data.visits > 0)) {
+        return;
       }
-
-      visitCountElement.textContent = current.toLocaleString();
-
-      // Add pulse effect on update
-      visitCountElement.style.transform = "scale(1.1)";
-      setTimeout(() => {
-        visitCountElement.style.transform = "scale(1)";
-      }, 150);
-    }, 50);
-  }
-
-  // Function to format large numbers
-  function formatCount(count) {
-    if (count >= 1000000) {
-      return (count / 1000000).toFixed(1) + "M";
-    } else if (count >= 1000) {
-      return (count / 1000).toFixed(1) + "K";
-    }
-    return count.toString();
-  }
-
-  // Fetch visit count from API
-  async function fetchVisitCount() {
-    try {
-      visitCountElement.textContent = "Loading...";
-
-      const response = await fetch(apiUrl);
-      const data = await response.json();
-
-      if (data.value !== undefined) {
-        updateVisitCount(data.value);
-
-        // Store in localStorage for offline display
-        localStorage.setItem("dtu-visit-count", data.value.toString());
-        localStorage.setItem("dtu-visit-timestamp", Date.now().toString());
-      } else {
-        throw new Error("Invalid API response");
+      try {
+        localStorage.setItem(VISIT_DAY_KEY, today);
+      } catch {
+        // Storage blocked: still show the count.
       }
-    } catch (error) {
-      console.log("Visit counter API error:", error);
+      onCount(data.visits);
+    })
+    .catch(() => {});
+}
 
-      // Fallback: try to get cached count
-      const cachedCount = localStorage.getItem("dtu-visit-count");
-      const cachedTimestamp = localStorage.getItem("dtu-visit-timestamp");
-
-      if (cachedCount && cachedTimestamp) {
-        const hoursSinceCache =
-          (Date.now() - parseInt(cachedTimestamp)) / (1000 * 60 * 60);
-
-        if (hoursSinceCache < 24) {
-          // Use cache if less than 24 hours old
-          visitCountElement.textContent =
-            parseInt(cachedCount).toLocaleString() + "+";
-        } else {
-          visitCountElement.textContent = "Unavailable";
-        }
-      } else {
-        // Show estimated count based on deployment date
-        const deploymentDate = new Date("2024-12-26");
-        const daysSinceDeploy = Math.floor(
-          (Date.now() - deploymentDate.getTime()) / (1000 * 60 * 60 * 24)
-        );
-        const estimatedViews = Math.max(daysSinceDeploy * 50, 1250); // Estimated 50 views per day
-
-        visitCountElement.textContent = estimatedViews.toLocaleString() + "+";
-      }
-    }
-  }
-
-  // Initialize visit counter
-  fetchVisitCount();
-
-  // Add click handler for manual refresh
-  const visitCounter = document.querySelector(".visit-counter");
-  if (visitCounter) {
-    visitCounter.addEventListener("click", () => {
-      fetchVisitCount();
-
-      // Add click feedback
-      visitCounter.style.transform = "scale(0.95)";
-      setTimeout(() => {
-        visitCounter.style.transform = "scale(1)";
-      }, 150);
-    });
-
-    // Add tooltip
-    visitCounter.title = "Click to refresh visit count";
-  }
-
-  // Update counter every 5 minutes for active users
-  setInterval(() => {
-    if (!document.hidden) {
-      fetchVisitCount();
-    }
-  }, 5 * 60 * 1000);
+function showVisits(visits) {
+  const section = document.getElementById("site-analytics");
+  if (!section) return;
+  document.getElementById("visit-count").textContent = new Intl.NumberFormat(
+    "en-US"
+  ).format(visits);
+  document.getElementById("visit-label").textContent =
+    visits === 1 ? "visitor" : "visitors";
+  section.hidden = false;
 }
 
 /**
