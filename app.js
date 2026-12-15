@@ -40,8 +40,6 @@ document.addEventListener("DOMContentLoaded", function () {
   initializeVoiceRecognition();
   initializeControlPanel();
   initializeSystemStatus();
-  initializeAdvancedAI();
-  initializeSystemMonitoring();
 
   // Start loading sequence
   startLoadingSequence();
@@ -1013,20 +1011,6 @@ function monitorPerformance() {
 
 // Initialize performance monitoring
 monitorPerformance();
-
-// Service Worker registration for offline functionality
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/sw.js")
-      .then((registration) => {
-        console.log("SW registered: ", registration);
-      })
-      .catch((registrationError) => {
-        console.log("SW registration failed: ", registrationError);
-      });
-  });
-}
 
 // Export functions for global access
 window.FuturisticDTU = {
