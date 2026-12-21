@@ -1249,7 +1249,7 @@ function initializeImportantLinks() {
  * stays hidden.
  */
 const VISITS_URL = "https://visits.apoorvdarshan.com/v1/dtu-clone";
-const VISIT_DAY_KEY = "visit-day";
+const VISIT_DAY_KEY = "dtu-clone:visit-day";
 
 function initializeVisitCounter() {
   loadVisits(showVisits);

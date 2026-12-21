@@ -4,7 +4,7 @@ Cyberpunk-inspired DTU website with neural networks, quantum computing interface
 
 ## 🌐 Quick Access
 
-**🎬 [Live Demo →](https://dtu-clone.apoorvdarshan.com)** | **📦 [Source Code →](https://github.com/apoorvdarshan/dtu-clone)**
+**🎬 [Live Demo →](https://apoorvdarshan.github.io/dtu-clone/)** | **📦 [Source Code →](https://github.com/apoorvdarshan/dtu-clone)**
 
 ## 📸 Preview
 
