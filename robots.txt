@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dtu-clone.apoorvdarshan.com/sitemap.xml
