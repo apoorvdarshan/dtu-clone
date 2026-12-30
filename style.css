@@ -4505,3 +4505,29 @@ body::after,
     justify-content: center;
   }
 }
+
+/* Says on every screen that this is not the brand's own site */
+.practice-note {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10001;
+  margin: 0;
+  padding: 8px 12px;
+  background: #111;
+  color: #fff;
+  font: 14px/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: none;
+}
+
+.practice-note a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+body {
+  padding-bottom: 60px;
+}
